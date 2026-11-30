@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { forms } from "@/lib/site";
+import { forms, site } from "@/lib/site";
 import { Arrow } from "./Icons";
 
 export type Field =
@@ -32,6 +32,15 @@ export default function InquiryForm({ kind, fields, submitLabel, defaults = {} }
   if (forms.mode === "ghl" && survey) {
     return (
       <iframe src={forms.surveyUrl(survey)} title={submitLabel} className="h-[760px] w-full border-0" loading="lazy" />
+    );
+  }
+  // Live site with no GHL survey for this form (Contact): never show a form that sends nothing.
+  if (forms.mode === "ghl") {
+    return (
+      <div className="grid gap-3 text-[16px]">
+        <p>Call <a href={site.phoneHref} className="font-semibold text-ink underline decoration-gold">{site.phone}</a></p>
+        <p>Email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-gold">{site.email}</a></p>
+      </div>
     );
   }
 
